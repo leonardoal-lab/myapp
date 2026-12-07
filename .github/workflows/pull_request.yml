@@ -1,5 +1,7 @@
 name: CI pull-request event Workflow
-on: pull_request
+on: 
+    pull_request:
+        types: [opened, closed]
 
 jobs:
   build:
