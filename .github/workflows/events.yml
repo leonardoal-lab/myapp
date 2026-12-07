@@ -1,0 +1,100 @@
+name: Python CI
+
+# Ejecutar una sola vez por cambios de PR y al integrar en main:
+# las ramas de trabajo usan pull_request; push se reserva para main.
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "**.py"
+      - "pyproject.toml"
+      - ".python-version"
+      - "!docs/**"
+      - "!.github/workflows/**"
+  push:
+    branches:
+      - main
+    paths:
+      - "**.py"
+      - "pyproject.toml"
+      - ".python-version"
+      - "!docs/**"
+      - "!.github/workflows/**"
+  # La ejecución manual no depende de filtros de archivos.
+  workflow_dispatch:
+
+# Para publicar versiones, conviene un workflow separado con release (published)
+# o push de tags v*; habilitar ambos puede duplicar la publicación.
+
+# Cancelar ejecuciones antiguas del mismo PR o rama, por ejemplo tras otro push.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Aquí se valida la sintaxis; añadir una suite y su comando cuando exista.
+  tests:
+    name: Tests / validación
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      - name: Validar sintaxis Python
+        run: python -m compileall -q main.py
+
+  # Empaquetar el proyecto después de que pasen las validaciones.
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      - name: Crear paquete
+        run: |
+          mkdir -p dist
+          python -m zipfile -c dist/myapp.zip main.py pyproject.toml
+
+      - name: Publicar artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: myapp
+          path: dist/myapp.zip
+
+  # Solo se considera despliegue en push a main y con la variable habilitada.
+  # Configure DEPLOY_ENABLED=true tras añadir aquí los pasos reales del proveedor.
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    needs:
+      - tests
+      - build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    environment: production
+    steps:
+      - name: Descargar artefacto
+        uses: actions/download-artifact@v4
+        with:
+          name: myapp
+          path: dist
+
+      - name: Indicar configuración pendiente
+        run: |
+          echo "::error::Configure los pasos y credenciales del proveedor antes de habilitar DEPLOY_ENABLED."
+          exit 1
