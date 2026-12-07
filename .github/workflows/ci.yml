@@ -10,6 +10,6 @@ jobs:
         steps:
             - name: Test
               run:  |
-                print("Installing dependencies...")
+                print("Installing other dependencies...")
                 print("Testing the project...")
               shell: python
