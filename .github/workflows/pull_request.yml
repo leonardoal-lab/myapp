@@ -1,9 +1,11 @@
 name: CI pull-request event Workflow
-on: pull_request
+on: 
+    pull_request:
+        types: [opened, closed]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Build
-        run: echo "Building the project...pull request event"
+        run: echo "Building the project...pull request event in the develop branch"
