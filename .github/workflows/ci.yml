@@ -1,8 +1,8 @@
 name: CI python scripts Workflow
 on:
-    push:
-        branches:
-            -develop
+   push:
+     branches:
+      -develop
 
 jobs:
     test:
@@ -10,6 +10,6 @@ jobs:
         steps:
             - name: Test
               run:  |
-                print("Installing dependencies...")
+                print("Installing other dependencies...")
                 print("Testing the project...")
               shell: python
