@@ -9,8 +9,13 @@ jobs:
     test:
         runs-on: ubuntu-latest
         steps:
-            - name: Test
+            - name: Install dependencies
               run: |
-                print("Installing other dependencies...")
-                print("Testing the project...")
-              shell: python
+                echo "Installing dependencies..."
+                echo "status=success" >> $GITHUB_OUTPUT
+              id: step1
+            - name: Test
+              if: ${{ steps.step1.outputs.status == 'success' }}  
+              run: |
+                echo "El resultado del paso anterior fue: ${{ steps.step1.outputs.status }}"
+                echo "Running tests..."
