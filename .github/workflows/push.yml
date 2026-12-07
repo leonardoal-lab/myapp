@@ -6,9 +6,12 @@ on:
         branches:
             - develop
             - "features/*"
-        paths:
-            - '**.py'
-            - '**.yml'        
+        #paths:
+        #    - '**.py'
+        #    - '**.yml'
+        paths-ignore:
+            - '**.md'
+            - '.github/workflows/**'
 
 jobs:
   build:
