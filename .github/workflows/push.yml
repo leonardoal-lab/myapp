@@ -1,4 +1,4 @@
-name: CI Workflow
+name: CI push event Workflow
 on: push
 
 jobs:
