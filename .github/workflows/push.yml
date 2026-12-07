@@ -1,9 +1,21 @@
 name: CI push event Workflow
-on: push
+on: 
+    push: 
+        #branches: [develop]
+        #branches-ignore: [main]
+        branches:
+            - develop
+            - "features/*"
+        #paths:
+        #    - '**.py'
+        #    - '**.yml'
+        paths-ignore:
+            - '**.md'
+            - '.github/workflows/**'
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Build
-        run: echo "Building the project...push event"
+        run: echo "Building the project...push event only in the develop branch in the remote repository"

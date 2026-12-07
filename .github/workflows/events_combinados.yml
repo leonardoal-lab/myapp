@@ -1,0 +1,17 @@
+name: CI eventos combinados Workflow
+#on: [workflow_dispatch, push, pull_request]
+on:
+    workflow_dispatch:
+    push:
+        branches:
+            - develop
+    pull_request:
+        branches:
+            - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build
+        run: echo "Building the project...eventos combinados y filtrados"
