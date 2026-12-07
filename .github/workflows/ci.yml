@@ -1,15 +1,16 @@
-name: CI python scripts Workflow
+name: CI Python Workflow
 on:
-   push:
-     branches:
-      -develop
+    workflow_dispatch:
+    push:
+        branches:
+            - develop
 
 jobs:
     test:
         runs-on: ubuntu-latest
         steps:
             - name: Test
-              run:  |
+              run: |
                 print("Installing other dependencies...")
                 print("Testing the project...")
               shell: python
