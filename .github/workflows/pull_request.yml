@@ -6,4 +6,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Build
-        run: echo "Building the project...pull request event in the develop branch"
+        run: echo "Building the project...pull request event in the develop branch in github"
