@@ -1,6 +1,6 @@
 name: CI eventos combinados Workflow
 #on: [workflow_dispatch, push, pull_request]
-on:
+#on:
     workflow_dispatch:
     push:
         branches:
