@@ -1,0 +1,21 @@
+name: "Local Action"
+description: "This is a local action that runs a simple command"
+
+inputs:
+  python/version:
+    description: "The version of Python to use"
+    required: true
+    default: "3.14"
+
+outputs:
+  app-status:
+    description: "The status of the setup step"
+    value: "success"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run Tests
+      run: |
+        echo "Tests executed successfully"
+      shell: bash
