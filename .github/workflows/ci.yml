@@ -5,9 +5,15 @@ on:
         branches:
             - develop
 
+env:
+    APP_ENV: "development"
+
 jobs:
     test:
         runs-on: ubuntu-latest
+
+        env:
+            TEST_LEVEL: "unit"
         steps:
             - name: Checkout code
               uses: actions/checkout@v4
@@ -38,4 +44,10 @@ jobs:
                 python-version: '3.14'
               id: run-tests
             - name: Show Test Result
-              run: 'echo "El resultado del paso anterior fue: ${{ steps.run-tests.outputs.app-status }}"'
+              env:
+                TEST_LEVEL: "integration"
+              run: |
+                echo "El resultado del paso anterior fue: ${{ steps.run-tests.outputs.app-status }}"
+                echo "El nivel de prueba es ${{ env.TEST_LEVEL }}"
+            - name: Show Environment
+              run: 'echo "Environment: ${{ env.APP_ENV }}"'
