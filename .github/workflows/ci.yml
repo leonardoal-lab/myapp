@@ -51,3 +51,5 @@ jobs:
                 echo "El nivel de prueba es ${{ env.TEST_LEVEL }}"
             - name: Show Environment
               run: 'echo "Environment: ${{ env.APP_ENV }}"'
+            - name: Show Secret
+              run: 'echo "La contraseña es: ${{ secrets.DB_PASSWORD }}"'
